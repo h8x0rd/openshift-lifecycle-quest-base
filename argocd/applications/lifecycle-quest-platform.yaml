@@ -1,0 +1,25 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: lifecycle-quest-platform
+  namespace: openshift-gitops
+  annotations:
+    argocd.argoproj.io/sync-wave: "0"
+spec:
+  project: lifecycle-quest
+  source:
+    repoURL: REPLACE_ME_GIT_REPO_URL
+    targetRevision: main
+    path: config/platform/base
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: openshift-gitops
+  annotations:
+    argocd.argoproj.io/sync-wave: "0"
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
+      - RespectIgnoreDifferences=true
